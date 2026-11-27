@@ -1,0 +1,647 @@
+/* ==============================================================================
+   KATHERINE WEAVER — JOURNALISM PORTFOLIO STYLESHEET
+   Typography: STIX Two Text (Serif) & Slate (Sans-Serif) only.
+   Palette: Deep Plum (#21121e) Header & Warm Off-White (#FAF6F2) Body.
+   ============================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+:root {
+  /* Warm Alabaster Off-White Palette */
+  --bg-primary: #FAF6F2;
+  --bg-surface: #FAF6F2;
+  --bg-subtle: #F2ECE4;
+  --bg-muted: #EBE4DA;
+  --bg-accent-soft: rgba(33, 18, 30, 0.08);
+
+  /* Inverted Header Palette (Warm Off-White Background & Deep Charcoal Text) */
+  --header-bg: #FAF6F2;
+  --header-text: #121315;
+  --header-tagline: #5C6370;
+  --header-link: #5C6370;
+  --header-link-hover: #121315;
+  --header-link-active: #121315;
+  --header-border: #E8E1D9;
+
+  /* Editorial Text Colors */
+  --text-main: #121315;
+  --text-body: #2B2E33;
+  --text-muted: #5C6370;
+  --text-light: #7E8694;
+
+  /* Dividers & Borders */
+  --border-light: #E8E1D9;
+  --border-focus: #21121e;
+
+  /* Accent Color (Deep Plum #21121e replacing blue) */
+  --accent-color: #21121e;
+  --accent-hover: #3d2337;
+  --accent-light: #F0EAE1;
+  --accent-tag-border: #DFD5C8;
+
+  /* Backward Compatibility Aliases */
+  --accent-blue: var(--accent-color);
+  --accent-blue-hover: var(--accent-hover);
+  --accent-blue-light: var(--accent-light);
+
+  /* Fonts: STIX Two Text & Slate only */
+  --font-serif: 'STIX Two Text', serif;
+  --font-sans: 'Slate', sans-serif;
+
+  /* Layout */
+  --container-max: 980px;
+  --container-resume: 860px;
+  --transition-fast: 0.15s ease;
+}
+
+/* Base Resets */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  color: var(--text-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+
+/* ==============================================================================
+   HEADER & NAVIGATION
+   ============================================================================== */
+.site-header {
+  border-bottom: 1px solid var(--header-border);
+  background: var(--header-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--header-text);
+  line-height: 1.05;
+}
+
+.brand-name a {
+  color: var(--header-text);
+}
+
+.brand-name a:hover {
+  color: var(--accent-color);
+  opacity: 1;
+}
+
+.brand-tagline {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--header-tagline);
+  margin-top: 0.35rem;
+  font-weight: 500;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--header-link);
+  letter-spacing: 0.02em;
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-link:hover {
+  color: var(--header-link-hover);
+}
+
+.nav-link.active {
+  color: var(--header-link-active);
+  font-weight: 600;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+
+.mobile-nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--header-border);
+  border-radius: 3px;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+  color: var(--header-text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+/* ==============================================================================
+   HOME PAGE (HERO ONLY + PHOTO + SOCIAL LINKS)
+   ============================================================================== */
+.home-hero-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: 3.25rem;
+  padding-bottom: 5rem;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-lead-text {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  line-height: 1.55;
+  color: var(--text-main);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.hero-sub-text {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Social Media Links */
+.hero-social-links {
+  display: flex;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.social-link-plain {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.social-link-plain:hover {
+  color: var(--accent-color);
+  transform: translateY(-1px);
+}
+
+.social-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.hero-portrait-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  padding: 0.65rem;
+  border-radius: 2px;
+}
+
+.hero-portrait-img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+}
+
+/* ==============================================================================
+   REPORTING PAGE (STREAMLINED CLIPS WITH MULTIPLE TAGS)
+   ============================================================================== */
+.page-main-wrap,
+.reporting-wrap,
+.clip-helper-wrap {
+  padding-top: 3.25rem;
+  padding-bottom: 5rem;
+}
+
+.page-header-wrap,
+.reporting-header-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 2rem;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--text-main);
+  line-height: 1.15;
+  margin: 0;
+}
+
+/* Filter Tag Buttons: ALL, ENVIRONMENT, HEALTH, SCIENCE, POLITICS, INVESTIGATION, DATA, FEATURES */
+.tag-filter-bar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.tag-filter-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  padding: 0.4rem 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.tag-filter-btn:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.tag-filter-btn.active {
+  background: var(--accent-color);
+  color: #FFFFFF;
+  border-color: var(--accent-color);
+}
+
+/* Clips List */
+.clips-list {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 4rem;
+}
+
+.clip-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.25rem 0.5rem;
+  margin-left: -0.5rem;
+  margin-right: -0.5rem;
+  border-radius: 2px;
+  transition: background-color var(--transition-fast);
+}
+
+.clip-row:hover {
+  background-color: var(--bg-subtle);
+}
+
+.clip-main {
+  flex: 1;
+}
+
+.clip-title-link {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-main);
+  display: inline-block;
+  margin-bottom: 0.35rem;
+}
+
+.clip-title-link:hover {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.clip-meta-sub {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.clip-publication {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.clip-divider {
+  color: var(--text-light);
+}
+
+/* Multi-Tag Container */
+.clip-tags-wrap {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.clip-tag {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  background: var(--accent-light);
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  border: 1px solid var(--accent-tag-border);
+  white-space: nowrap;
+}
+
+/* ==============================================================================
+   RESUME PAGE (EMBEDDED PDF WITH DOWNLOAD BUTTON)
+   ============================================================================== */
+.resume-embed-wrap {
+  padding-top: 3.25rem;
+  padding-bottom: 5rem;
+}
+
+.resume-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 2rem;
+}
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent-color);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-download:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.pdf-viewer-frame {
+  width: 100%;
+  height: 900px;
+  border: 1px solid var(--border-light);
+  border-radius: 2px;
+  background: var(--bg-surface);
+}
+
+/* ==============================================================================
+   CONTACT PAGE (DIRECT CHANNELS ONLY)
+   ============================================================================== */
+.contact-wrap {
+  padding-top: 3.25rem;
+  padding-bottom: 5rem;
+}
+
+.contact-direct-list {
+  max-width: 640px;
+  margin-top: 0;
+}
+
+.contact-channel-item {
+  padding-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.contact-channel-item:last-child {
+  border-bottom: none;
+}
+
+.contact-channel-label {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.contact-channel-value {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.contact-channel-value a:hover {
+  color: var(--accent-color);
+}
+
+.contact-channel-note {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  line-height: 1.5;
+}
+
+/* ==============================================================================
+   FOOTER (COPYRIGHT ONLY)
+   ============================================================================== */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--border-light);
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+  background: var(--bg-primary);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* ==============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================== */
+@media (max-width: 860px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  .pdf-viewer-frame {
+    height: 650px;
+  }
+}
+
+@media (max-width: 680px) {
+  .page-main-wrap,
+  .reporting-wrap,
+  .resume-embed-wrap,
+  .contact-wrap,
+  .clip-helper-wrap,
+  .home-hero-wrap {
+    padding-top: 2.25rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .page-header-wrap,
+  .reporting-header-wrap,
+  .resume-toolbar {
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .brand-name {
+    font-size: 1.75rem;
+  }
+  
+  .mobile-nav-toggle {
+    display: block;
+  }
+  
+  .site-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--header-border);
+  }
+  
+  .site-nav.open {
+    display: flex;
+  }
+  
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  
+  .hero-lead-text {
+    font-size: 1.25rem;
+  }
+  
+  .clip-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .clip-tags-wrap {
+    justify-content: flex-start;
+  }
+  
+  .clip-title-link {
+    font-size: 1.2rem;
+  }
+  
+  .hero-social-links {
+    gap: 1.25rem;
+  }
+  
+  .pdf-viewer-frame {
+    height: 500px;
+  }
+}

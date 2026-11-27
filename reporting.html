@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporting | Katherine Weaver</title>
+  <meta name="description" content="Published reporting clips by Katherine Weaver.">
+  <meta name="author" content="Katherine Weaver">
+  
+  <!-- Fonts & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <!-- Masthead Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-name"><a href="index.html">Katherine Weaver</a></span>
+          <span class="brand-tagline">health, environment, and investigative journalist</span>
+        </div>
+        
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="reporting.html" class="nav-link active">Reporting</a>
+          <a href="resume.html" class="nav-link">Resume</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="reporting-wrap">
+    <div class="container">
+      <div class="page-header-wrap reporting-header-wrap">
+        <h1 class="page-title">Reporting</h1>
+      </div>
+
+      <!-- Tag Filter Buttons: ALL, ENVIRONMENT, HEALTH, SCIENCE, POLITICS, INVESTIGATION, DATA, FEATURES -->
+      <nav class="tag-filter-bar" aria-label="Filter reporting clips by tag">
+        <button class="tag-filter-btn active" data-tag="ALL">ALL</button>
+        <button class="tag-filter-btn" data-tag="ENVIRONMENT">ENVIRONMENT</button>
+        <button class="tag-filter-btn" data-tag="HEALTH">HEALTH</button>
+        <button class="tag-filter-btn" data-tag="SCIENCE">SCIENCE</button>
+        <button class="tag-filter-btn" data-tag="POLITICS">POLITICS</button>
+        <button class="tag-filter-btn" data-tag="INVESTIGATION">INVESTIGATION</button>
+        <button class="tag-filter-btn" data-tag="DATA">DATA</button>
+        <button class="tag-filter-btn" data-tag="FEATURES">FEATURES</button>
+      </nav>
+
+      <!-- Streamlined Clips List (Title, Publication, Date, Multiple Tags) -->
+      <section id="clips-container" class="clips-list" aria-label="Reporting clips">
+        <!-- Rendered dynamically by js/main.js from js/articles.js -->
+      </section>
+    </div>
+  </main>
+
+  <!-- Site Footer (No nav links) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="current-year">2026</span> Katherine Weaver</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/articles.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

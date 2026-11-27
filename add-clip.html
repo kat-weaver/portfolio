@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Clip Helper | Katherine Weaver</title>
+  <!-- Fonts & Stylesheet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+  <style>
+    .helper-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      margin-bottom: 4rem;
+    }
+    @media (max-width: 860px) {
+      .helper-grid { grid-template-columns: 1fr; }
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-main);
+      margin-bottom: 0.35rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: 2px;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--accent-color);
+      background: var(--bg-surface);
+    }
+    .checkbox-tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+    }
+    .checkbox-tag-label {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--text-body);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+    }
+    .code-output {
+      background: #21121e;
+      color: #FAF6F2;
+      padding: 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      border-radius: 2px;
+      border: 1px solid var(--border-light);
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 0.75rem;
+    }
+    .btn-blue, .btn-accent {
+      background: var(--accent-color);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background var(--transition-fast);
+    }
+    .btn-blue:hover, .btn-accent:hover {
+      background: var(--accent-hover);
+    }
+    .copy-success {
+      display: none;
+      color: #0E6251;
+      font-weight: 600;
+      font-size: 0.85rem;
+      margin-left: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Masthead Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <span class="brand-name"><a href="index.html">Katherine Weaver</a></span>
+          <span class="brand-tagline">health, environment, and investigative journalist</span>
+        </div>
+        
+        <button class="mobile-nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          ☰
+        </button>
+
+        <nav class="site-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="reporting.html" class="nav-link">Reporting</a>
+          <a href="resume.html" class="nav-link">Resume</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="clip-helper-wrap">
+    <div class="container">
+      <div class="page-header-wrap" style="flex-direction: column; align-items: flex-start; gap: 0.35rem;">
+        <h1 class="page-title">Add a New Clip</h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">
+          Fill out the fields below, check one or more tags, and copy the code snippet into <code>js/articles.js</code>.
+        </p>
+      </div>
+
+      <div class="helper-grid">
+        <!-- Input Form -->
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-light); padding: 2rem;">
+          <h2 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.25rem;">
+            1. Story Details
+          </h2>
+
+          <div class="form-group">
+            <label class="form-label" for="clip-title">Article Title</label>
+            <input type="text" id="clip-title" class="form-input" placeholder="e.g. Investigation reveals emissions violations">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="clip-pub">Publication</label>
+            <input type="text" id="clip-pub" class="form-input" placeholder="e.g. The Chicago Tribune, Pittsburgh’s Public Source" value="The Chicago Tribune">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="clip-date">Publication Date</label>
+            <input type="text" id="clip-date" class="form-input" placeholder="e.g. November 4, 2026">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="clip-url">Direct Story Link (URL)</label>
+            <input type="url" id="clip-url" class="form-input" placeholder="https://www.chicagotribune.com/direct-story-link/">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tags (Select all that apply)</label>
+            <div class="checkbox-tag-group">
+              <label class="checkbox-tag-label">
+                <input type="checkbox" name="tag-cb" value="environment">
+                environment
+              </label>
+              <label class="checkbox-tag-label">
+                <input type="checkbox" name="tag-cb" value="health">
+                health
+              </label>
+              <label class="checkbox-tag-label">
+                <input type="checkbox" name="tag-cb" value="science">
+                science
+              </label>
+              <label class="checkbox-tag-label">
+                <input type="checkbox" name="tag-cb" value="politics">
+                politics
+              </label>
+              <label class="checkbox-tag-label">
+                <input type="checkbox" name="tag-cb" value="investigation" checked>
+                investigation
+              </label>
+              <label class="checkbox-tag-label">
+                <input type="checkbox" name="tag-cb" value="data">
+                data
+              </label>
+              <label class="checkbox-tag-label">
+                <input type="checkbox" name="tag-cb" value="features">
+                features
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview & Code Output -->
+        <div>
+          <h2 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1rem;">
+            2. Live Preview
+          </h2>
+
+          <div id="live-card-preview" class="clips-list" style="border: 1px solid var(--border-light); padding: 0 1rem; margin-bottom: 2rem;">
+            <!-- Rendered by live script -->
+          </div>
+
+          <h2 style="font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
+            3. Copy Code
+          </h2>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+            Paste this at the top of the <code>const ARTICLES = [</code> list in <code>js/articles.js</code>:
+          </p>
+
+          <button id="copy-code-btn" class="btn-blue">
+            📋 Copy Code to Clipboard
+          </button>
+          <span id="copy-success" class="copy-success">✓ Copied!</span>
+
+          <pre id="code-output" class="code-output"></pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Site Footer (No nav links) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>© <span id="current-year">2026</span> Katherine Weaver</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/articles.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const titleInput = document.getElementById('clip-title');
+    const pubInput = document.getElementById('clip-pub');
+    const dateInput = document.getElementById('clip-date');
+    const urlInput = document.getElementById('clip-url');
+    const tagCheckboxes = document.querySelectorAll('input[name="tag-cb"]');
+
+    const previewContainer = document.getElementById('live-card-preview');
+    const codeOutput = document.getElementById('code-output');
+    const copyBtn = document.getElementById('copy-code-btn');
+    const copySuccess = document.getElementById('copy-success');
+
+    const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    dateInput.value = today;
+
+    function getSelectedTags() {
+      const selected = [];
+      tagCheckboxes.forEach(cb => {
+        if (cb.checked) selected.push(cb.value);
+      });
+      return selected.length > 0 ? selected : ['investigation'];
+    }
+
+    function updatePreviewAndCode() {
+      const selectedTags = getSelectedTags();
+
+      const clipObj = {
+        title: titleInput.value.trim() || 'Your Article Title Appears Here',
+        publication: pubInput.value.trim() || 'The Chicago Tribune',
+        date: dateInput.value.trim() || today,
+        url: urlInput.value.trim() || '#',
+        tags: selectedTags
+      };
+
+      previewContainer.innerHTML = createClipRowHTML(clipObj);
+
+      const codeText = `  {
+    title: ${JSON.stringify(clipObj.title)},
+    publication: ${JSON.stringify(clipObj.publication)},
+    date: ${JSON.stringify(clipObj.date)},
+    url: ${JSON.stringify(clipObj.url)},
+    tags: ${JSON.stringify(clipObj.tags)}
+  },`;
+
+      codeOutput.textContent = codeText;
+    }
+
+    [titleInput, pubInput, dateInput, urlInput].forEach(el => {
+      el.addEventListener('input', updatePreviewAndCode);
+      el.addEventListener('change', updatePreviewAndCode);
+    });
+
+    tagCheckboxes.forEach(cb => {
+      cb.addEventListener('change', updatePreviewAndCode);
+    });
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(codeOutput.textContent).then(() => {
+        copySuccess.style.display = 'inline';
+        setTimeout(() => {
+          copySuccess.style.display = 'none';
+        }, 3000);
+      });
+    });
+
+    updatePreviewAndCode();
+  </script>
+</body>
+</html>
